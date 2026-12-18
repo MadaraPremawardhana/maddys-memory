@@ -55,7 +55,13 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           ls -la out
-          gh release create "$GITHUB_REF_NAME" out/* \
-            --repo "$GITHUB_REPOSITORY" \
-            --title "Maddy's Memory $GITHUB_REF_NAME" \
-            --notes "Download the installer for your system below. Windows: MaddysMemory-Setup-*.exe · macOS: *.dmg (arm64 = Apple silicon, x64 = Intel) · Linux: *.AppImage"
+          # Tag pushes publish that tag; manual runs add to the release for package.json's version.
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then TAG="$GITHUB_REF_NAME"; else TAG="v$(jq -r .version package.json)"; fi
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/* --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" out/* \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "Maddy's Memory $TAG" \
+              --notes "Download the installer for your system below. Windows: MaddysMemory-Setup-*.exe · macOS: *.dmg (arm64 = Apple silicon, x64 = Intel) · Linux: *.AppImage"
+          fi
