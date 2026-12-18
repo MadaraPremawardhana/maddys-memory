@@ -1,11 +1,11 @@
-// Generates assets/icon.png (256x256): a pixel-art paint palette with a brush.
+// Generates assets/icon.png (512x512): a pixel-art paint palette with a brush.
 // No dependencies — writes the PNG by hand.
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 
-const N = 32, SCALE = 8;
+const N = 32, SCALE = 16;
 const px = new Array(N * N).fill(null);
 const set = (x, y, c) => { if (x >= 0 && y >= 0 && x < N && y < N) px[y * N + x] = c; };
 const get = (x, y) => (x >= 0 && y >= 0 && x < N && y < N ? px[y * N + x] : null);

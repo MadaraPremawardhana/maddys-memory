@@ -22,7 +22,13 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx electron-builder --publish never
+      - name: Build (Windows)
+        if: runner.os == 'Windows'
+        run: npx electron-builder --publish never
+      # The apostrophe in "Maddy's" isn't allowed in macOS/Linux package file names.
+      - name: Build (macOS / Linux)
+        if: runner.os != 'Windows'
+        run: npx electron-builder --publish never -c.productName="Maddys Memory"
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
       - uses: actions/upload-artifact@v4
