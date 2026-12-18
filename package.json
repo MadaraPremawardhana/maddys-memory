@@ -1,0 +1,82 @@
+{
+  "name": "maddys-memory",
+  "productName": "Maddy's Memory",
+  "version": "1.0.0",
+  "description": "A retro pixel paint program in the spirit of the classic late-90s desktop paint apps.",
+  "main": "main.js",
+  "author": "Madara Premawardhana",
+  "license": "MIT",
+  "homepage": "https://github.com/MadaraPremawardhana/maddys-memory",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MadaraPremawardhana/maddys-memory.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "icon": "node scripts/make-icon.js",
+    "dist": "electron-builder --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:linux": "electron-builder --linux --publish never"
+  },
+  "build": {
+    "appId": "io.github.madarapremawardhana.maddysmemory",
+    "productName": "Maddy's Memory",
+    "copyright": "Copyright (c) 2026 Madara Premawardhana",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "assets/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "artifactName": "MaddysMemory-${version}-${os}-${arch}.${ext}",
+    "win": {
+      "icon": "assets/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Maddy's Memory",
+      "artifactName": "MaddysMemory-Setup-${version}.${ext}"
+    },
+    "mac": {
+      "icon": "assets/icon.png",
+      "category": "public.app-category.graphics-design",
+      "identity": "-",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "linux": {
+      "icon": "assets/icon.png",
+      "category": "Graphics",
+      "target": [
+        "AppImage"
+      ]
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}

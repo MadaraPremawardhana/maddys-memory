@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>untitled - Maddy's Memory</title>
+  <link rel="icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="window">
+    <div id="titlebar" class="titlebar">
+      <img id="title-icon" src="../assets/icon.png" alt="">
+      <span id="title-text" class="title-text">untitled - Maddy's Memory</span>
+      <div id="title-buttons">
+        <button id="btn-min" class="tbtn" title="Minimize" tabindex="-1"></button>
+        <button id="btn-max" class="tbtn" title="Maximize" tabindex="-1"></button>
+        <button id="btn-close" class="tbtn tclose" title="Close" tabindex="-1"></button>
+      </div>
+    </div>
+
+    <div id="menubar"></div>
+
+    <div id="main">
+      <div id="toolbox">
+        <div id="tools"></div>
+        <div id="tool-options"></div>
+      </div>
+
+      <div id="workspace">
+        <div id="ws-inner">
+          <div id="canvas-wrap">
+            <canvas id="canvas"></canvas>
+            <canvas id="overlay"></canvas>
+            <div id="grid"></div>
+            <div id="sel-box"></div>
+            <div id="resize-ghost"></div>
+            <div class="handle h-r" data-dir="r"></div>
+            <div class="handle h-b" data-dir="b"></div>
+            <div class="handle h-br" data-dir="br"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="fontbar" class="window" hidden></div>
+    </div>
+
+    <div id="colorbox">
+      <div id="cur-colors">
+        <div id="cur-secondary"></div>
+        <div id="cur-primary"></div>
+      </div>
+      <div id="palette"></div>
+    </div>
+
+    <div id="statusbar">
+      <div id="status-text" class="cell"></div>
+      <div id="status-pos" class="cell"></div>
+      <div id="status-size" class="cell"></div>
+    </div>
+  </div>
+
+  <div id="print-area"><img id="print-img" alt=""></div>
+  <input type="file" id="file-input" accept="image/*" hidden>
+  <script src="app.js"></script>
+</body>
+</html>
